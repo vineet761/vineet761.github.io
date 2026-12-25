@@ -49,18 +49,52 @@ details p{margin-top:8px}
 .facts dd{font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:24px;max-width:600px}
 .actions .btn{margin:0;border-radius:999px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;border:0;margin:28px 0 16px}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.steps b{display:block}.steps span{color:var(--mute);font-size:.85rem}
+.steps li.on{border-color:var(--accent);box-shadow:0 0 18px #35d0ba55}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:28px;height:2px;background:var(--line)}
+.steps li.on:not(:last-child)::before{content:"";position:absolute;left:100%;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:var(--warm);z-index:1;animation:travel 2.6s linear forwards}
+@keyframes travel{to{transform:translateX(21px)}}
+.say{min-height:3.2em}
+.demo{width:100%;max-width:600px;border-collapse:collapse;margin:8px 0;opacity:.35;transition:opacity .4s}
+.demo.lit{opacity:1}
+.demo caption{text-align:left;color:var(--mute);font-size:.85rem}
+.demo th,.demo td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.hot{color:#ff6b63}.soon{color:var(--warm)}.ok{color:var(--accent)}
+#play{margin:8px 0 24px;background:none;color:inherit;font:inherit;cursor:pointer}
+@media (max-width:800px){.steps{grid-template-columns:1fr;gap:10px}.steps li::after,.steps li::before{display:none}}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center}
+.pipe svg{width:100%;overflow:visible}
+.track{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 7;opacity:.7}
+.pulse{fill:var(--warm)}
+.node{cursor:pointer;pointer-events:auto;outline:none}
+.node rect{fill:var(--card);stroke:var(--accent);stroke-width:1.5;transition:fill .2s,filter .2s}
+.node text{fill:var(--text);font:600 14px system-ui,sans-serif;text-anchor:middle}
+.node:hover rect,.node:focus rect{fill:var(--accent);filter:drop-shadow(0 0 10px var(--accent))}
+.node:hover text,.node:focus text{fill:#06201c}
+.hub{color:var(--accent);font-weight:700;font-size:1.15rem;text-align:center;margin-top:8px}
+#pipesay{color:var(--mute);font-size:.9rem;text-align:center;min-height:3em}
+.spoke{stroke:var(--warm);stroke-width:1;opacity:.35;stroke-dasharray:2 6;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.ai circle{fill:var(--card);stroke:var(--warm);stroke-width:2;filter:drop-shadow(0 0 8px var(--warm))}
+.node.ai text{fill:var(--warm);font-size:22px;font-weight:800}
+.node.ai:hover circle,.node.ai:focus circle{fill:var(--warm)}
+.node.ai:hover text,.node.ai:focus text{fill:#201400}
+@media (max-width:900px){header .wrap{grid-template-columns:1fr}.pipe{max-width:340px;width:100%;margin:24px auto 0}}
+@media (prefers-reduced-motion:reduce){.pulse{display:none}.spoke{animation:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Vineet Varghese</b><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
 
-<header><section><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
-<p class="tag">Site Reliability · DevOps · DevSecOps · Platform Engineering</p>
+<header><section><canvas id="net" aria-hidden="true"></canvas><div class="wrap"><div>
+<p class="tag">Site Reliability · DevOps · DevSecOps · Platform Engineering · AI</p>
 <h1>Vineet Varghese</h1>
-<p class="lead mute">I design, automate and run cloud platforms on Azure and AWS, with a focus on reliability, observability and repeatable delivery.</p>
+<p class="lead mute">I design, automate and run cloud platforms on Azure and AWS, with a focus on reliability, observability and repeatable delivery. I use AI for developer copilots, code reviews and automation.</p>
 <dl class="facts"><div><dt>Experience</dt><dd>15 years in infrastructure and DevOps</dd></div><div><dt>Current role</dt><dd>Senior DevOps Engineer, Cubic³</dd></div><div><dt>Certified</dt><dd>AZ-400, AZ-104, AWS Cloud Practitioner</dd></div><div><dt>Location</dt><dd>Dublin, Ireland</dd></div></dl>
 <div class="actions"><a class="btn fill" href="#contact">Get in touch</a><a class="btn" href="mailto:vineet761@gmail.com?subject=CV%20request">Request CV</a><a class="btn" href="https://www.linkedin.com/in/vineetvarghese">LinkedIn</a></div>
-</div></section></header>
+</div><div class="pipe"><svg viewBox="0 0 360 340" role="group" aria-label="DevOps and site reliability cycle with AI at the centre"><line class="spoke" x1="180" y1="180" x2="180" y2="52"/><line class="spoke" x1="180" y1="180" x2="291" y2="116"/><line class="spoke" x1="180" y1="180" x2="291" y2="244"/><line class="spoke" x1="180" y1="180" x2="180" y2="308"/><line class="spoke" x1="180" y1="180" x2="69" y2="244"/><line class="spoke" x1="180" y1="180" x2="69" y2="116"/><path class="track" d="M180 52 A128 128 0 1 1 179.9 52"/><circle class="pulse" r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M180 52 A128 128 0 1 1 179.9 52"/></circle><g class="node ai" tabindex="0" data-say="AI: copilots, code reviews, automation"><circle cx="180" cy="180" r="40"/><text x="180" y="188">AI</text></g><g class="node" tabindex="0" data-say="DevOps: infrastructure and apps in Git"><rect x="130" y="31" width="100" height="42" rx="21"/><text x="180" y="57">Code</text></g><g class="node" tabindex="0" data-say="DevOps: build once, deploy many"><rect x="241" y="95" width="100" height="42" rx="21"/><text x="291" y="121">Build</text></g><g class="node" tabindex="0" data-say="DevSecOps: access and security checks"><rect x="241" y="223" width="100" height="42" rx="21"/><text x="291" y="249">Secure</text></g><g class="node" tabindex="0" data-say="DevOps: rolling releases, health checks"><rect x="130" y="287" width="100" height="42" rx="21"/><text x="180" y="313">Deploy</text></g><g class="node" tabindex="0" data-say="SRE: metrics, logs and traces"><rect x="19" y="223" width="100" height="42" rx="21"/><text x="69" y="249">Observe</text></g><g class="node" tabindex="0" data-say="SRE: availability, capacity, recovery"><rect x="19" y="95" width="100" height="42" rx="21"/><text x="69" y="121">Reliability</text></g></svg><p class="hub">DevOps · SRE · AI</p><p id="pipesay">Hover a stage to see more.</p></div></div></section></header>
 
 <main>
 <section class="stats"><div class="wrap grid">
@@ -81,9 +115,33 @@ details p{margin-top:8px}
 <div class="card"><h3>Azure guardrail kit</h3><p class="mute">Terraform for Azure Policy guardrails, SLO burn-rate alerts and daily drift detection. Not yet deployed to a live subscription.</p><p><a class="tag" href="https://github.com/vineet761/azure-guardrail-kit">View on GitHub</a></p></div>
 <div class="card"><h3>Build once, deploy many</h3><p class="mute">A CI/CD model using Azure DevOps and Terraform to deploy consistently across AWS and Azure and remove configuration drift.</p></div>
 <div class="card"><h3>Observability</h3><p class="mute">Metrics, logs and distributed tracing with CloudWatch, New Relic and OpenTelemetry, giving faster incident triage.</p></div>
-<div class="card"><h3>Certificate expiry monitoring</h3><p class="mute">A zero-cost service that tracks certificates across both clouds and prevents expiry outages.</p></div>
+<div class="card"><h3>Certificate expiry monitoring</h3><p class="mute">A zero-cost service that tracks certificates across both clouds and prevents expiry outages.</p><p><a class="tag" href="#case">See how it works</a></p></div>
 <div class="card"><h3>Zero-downtime upgrades</h3><p class="mute">In-place upgrades of Windows and Linux clusters using rolling deployments, health checks and rollback plans.</p></div>
 </div></div></section>
+
+<section id="case"><div class="wrap">
+<p class="tag">Case study</p>
+<h2>Certificate and secret expiry dashboard</h2>
+<p class="mute lead">Expiring certificates can cause outages without warning. This dashboard collects expiry dates from cloud services into one view and refreshes them daily, so renewals can be planned.</p>
+<div id="flow">
+<ol class="steps">
+<li data-say="Certificates, application secrets and platform secrets each have their own expiry date."><b>1. Sources</b><span>Certificates and secrets</span></li>
+<li data-say="A background job reads names and expiry dates once a day."><b>2. Collect</b><span>Daily background job</span></li>
+<li data-say="Results are cached, so the dashboard does not query every service on each visit."><b>3. Cache</b><span>Last 24 hours of results</span></li>
+<li data-say="An API serves the cached list to the web app."><b>4. API</b><span>ASP.NET Core</span></li>
+<li data-say="The web app shows the time left on each item, so urgent renewals can be picked out."><b>5. Dashboard</b><span>Angular web app</span></li>
+</ol>
+<p class="say" id="say"></p>
+<table class="demo"><caption>Sample data for illustration only</caption>
+<tr><th>Item</th><th>Type</th><th>Days left</th></tr>
+<tr><td>sample-web-cert</td><td>Certificate</td><td class="hot">6</td></tr>
+<tr><td>sample-app-secret</td><td>App secret</td><td class="soon">24</td></tr>
+<tr><td>sample-platform-key</td><td>Platform secret</td><td class="ok">81</td></tr>
+</table>
+<button type="button" class="btn" id="play">Pause</button>
+</div>
+<p class="mute">ASP.NET Core · Angular · Azure Key Vault · Docker</p>
+</div></section>
 
 <section id="skills"><div class="wrap">
 <h2>Skills</h2>
@@ -158,6 +216,20 @@ box.addEventListener('pointermove',move);box.addEventListener('pointerdown',move
 box.addEventListener('pointerleave',()=>mouse={x:-999,y:-999});
 addEventListener('resize',build);build();requestAnimationFrame(draw);
 })();
+</script>
+<script>
+(()=>{
+const steps=[...document.querySelectorAll('.steps li')],say=document.getElementById('say'),table=document.querySelector('.demo'),btn=document.getElementById('play');
+let i=0,timer=null;
+function show(n){i=n;steps.forEach((s,k)=>s.classList.toggle('on',k===n));say.textContent=steps[n].dataset.say;table.classList.toggle('lit',n===4)}
+function run(on){clearInterval(timer);timer=on?setInterval(()=>show((i+1)%steps.length),2800):null;btn.textContent=on?'Pause':'Play'}
+steps.forEach((s,k)=>s.addEventListener('click',()=>{run(false);show(k)}));
+btn.addEventListener('click',()=>run(!timer));
+show(0);run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+})();
+</script>
+<script>
+document.querySelectorAll('.node').forEach(n=>['pointerenter','focus','click'].forEach(e=>n.addEventListener(e,()=>document.getElementById('pipesay').textContent=n.dataset.say)));
 </script>
 </body>
 </html>
